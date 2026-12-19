@@ -1,0 +1,45 @@
+# GUARD-Agent 依赖清单
+# 安装：pip install -r requirements.txt
+# Python 3.10+
+
+# --- UI ---
+streamlit>=1.40
+# app.py 直接 import pandas 组装表格。它目前只是 streamlit 的传递依赖，
+# 单列出来是防止哪天 streamlit 换掉表格后端，UI 层直接 ImportError。
+pandas>=2.0
+
+# --- Agent 编排（LangChain 生态 + LangGraph 显式状态图）---
+# 版本代际锁定在 LangChain 0.3.x：core 一旦被顶到 1.x，下面三个 0.3 包全部不兼容。
+# 以下区间已在本机 venv 实测通过（pip check 无冲突）：
+#   langchain 0.3.30 / langchain-core 0.3.86 / langchain-community 0.3.31
+#   langchain-openai 0.3.35 / openai 2.54.0 / langgraph 1.0.1
+#   chromadb 1.5.9 / langchain-chroma 0.2.6 / dashscope 2.0.4
+langchain>=0.3,<0.4
+langchain-core>=0.3.85,<0.4
+langchain-openai>=0.2,<0.4
+langchain-community>=0.3,<0.4
+langgraph>=0.6,<2.0
+
+# --- 模型调用（DeepSeek / 通义千问 均走 OpenAI 兼容协议）---
+openai>=1.50
+
+# --- 向量库 ---
+chromadb>=0.5
+# LangChain 侧的 Chroma 封装（官方已把 langchain_community.vectorstores.Chroma 标记废弃）。
+# 上界必须 <1.0：1.x 依赖 langchain-core>=1.0，会和上面的 0.3.x 全家桶冲突。
+langchain-chroma>=0.2,<1.0
+
+# --- DashScope 官方 SDK ---
+# 必需：langchain_community.embeddings.DashScopeEmbeddings 内部调用原生 SDK，
+# 不走 OpenAI 兼容协议，因此 embedding 链路单独依赖此包（qwen-vl/deepseek 仍走 openai）。
+dashscope>=1.20
+
+# --- 配置与环境变量 ---
+python-dotenv>=1.0
+pydantic>=2.8
+
+# --- 图片预处理（上传图转 base64 data URL 供 qwen-vl 读取）---
+Pillow>=10.2
+
+# --- LLM / Embedding 调用重试 ---
+tenacity>=8.3
