@@ -22,7 +22,7 @@
 ## 部署
 
 ```powershell
-git clone <你的仓库地址> GUARD-Agent
+git clone https://github.com/MonroeChen7/GUARD-Agent.git
 cd GUARD-Agent
 python -m venv venv
 venv\Scripts\activate
