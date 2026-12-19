@@ -100,4 +100,4 @@ venv\Scripts\python.exe -m db.database --selftest           # 三表断言（写
 
 ## 许可
 
-代码按 MIT 授权，见 `LICENSE`。同文件另有一段授权范围与免责说明：`data/policies.txt` 是公开平台条款的摘录改写、`samples/` 与案例标签是构造的演示素材，这部分不在 MIT 授权范围内，也不构成任何平台规则的有效副本；输出结论仅供演示，真实业务须人工复核。
+代码按 MIT 授权，见 `LICENSE`（该文件只放标准正文，便于平台识别许可证）。`NOTICE` 另说明授权范围与免责：`data/policies.txt` 是公开平台条款的摘录改写、`samples/` 与案例标签是构造的演示素材，这部分不在 MIT 授权范围内，也不构成任何平台规则的有效副本；输出结论仅供演示，真实业务须人工复核。
